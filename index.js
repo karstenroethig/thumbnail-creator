@@ -1,11 +1,14 @@
 import Path from 'node:path';
 import Fs from 'fs-extra';
 import Sharp from 'sharp';
+import dotenv from 'dotenv';
 
-const DESIRED_MAX_WIDTH = 120;
-const DESIRED_MAX_HEIGHT = 120;
+dotenv.config();
 
-const sourceDir = Path.resolve('./source');
+const DESIRED_MAX_WIDTH = parseInt(process.env.DESIRED_MAX_WIDTH);
+const DESIRED_MAX_HEIGHT = parseInt(process.env.DESIRED_MAX_HEIGHT);
+
+const sourceDir = Path.resolve(process.env.SOURCE_DIR);
 const destinationDir = Path.resolve(sourceDir, 'thumbs');
 
 const files = (await Fs.readdir(sourceDir))
